@@ -34,7 +34,8 @@ python tkb.py
    > BAS1122-01 INT13162-07
    ```
 
-4. Gõ `thoat` để kết thúc.
+4. Tạo xong, file PDF **tự động mở** bằng trình xem PDF mặc định.
+5. Gõ `thoat` để kết thúc.
 
 Có thể chọn sẵn tổ bằng dạng `MÃ-NHÓM-TỔ`. Nếu nhóm có nhiều tổ mà bạn không ghi, tool sẽ hỏi.
 
@@ -45,7 +46,7 @@ Muốn đổi địa chỉ trang: chạy `python tkb.py <địa-chỉ-mới>` ho
 - **Terminal:** tên môn, số tín chỉ, lớp, số chỗ còn lại, thời khóa biểu, tổng tín chỉ
   và cảnh báo trùng lịch.
 - **PDF:** khổ A3 ngang, từ tuần có buổi học đầu tiên đến tuần cuối cùng.
-  Ô trùng lịch được tô vàng. File cũ bị ghi đè mỗi lần chạy.
+  Ô trùng lịch được tô vàng. File cũ bị ghi đè mỗi lần chạy (đóng file đang mở trước khi chạy lại).
 - Chỉ tạo PDF khi tìm được **đủ tất cả** các môn đã nhập.
 
 ## Khung giờ
@@ -58,15 +59,21 @@ Muốn đổi địa chỉ trang: chạy `python tkb.py <địa-chỉ-mới>` ho
 Giờ kết thúc: tiết 1–15 là phút :50 của giờ đó. Với tiết 16–19, tool **tạm lấy** giờ bắt đầu
 của tiết kế tiếp, tiết 20 tạm tính 22:30. Hãy đối chiếu với quy định của trường.
 
-Buổi ghi `(TH)` được hiển thị giống buổi học thường trong PDF.
+Buổi ghi `(TH)` (thực hành) được hiển thị giống buổi học thường trong PDF.
+
+## Trang bị mất dữ liệu
+
+Thỉnh thoảng trang web không hiện môn nào. Khi không thấy kết quả cho một môn, tool **tự tải lại
+trang (F5)** rồi tìm lại một lần, bạn không cần làm gì.
 
 ## Lỗi thường gặp
 
 | Hiện tượng | Cách xử lý |
 |------------|------------|
 | `Chưa thấy bảng môn học` | Đăng nhập, mở đúng trang đăng ký rồi nhấn Enter |
-| `Không tìm thấy` | Kiểm tra mã, nhóm và ô **Điều kiện lọc** trên web |
+| `Không tìm thấy` | Tool đã tự F5 và thử lại. Kiểm tra mã, nhóm và ô **Điều kiện lọc** trên web |
 | `Không ghi được PDF` | Đóng file PDF đang mở rồi chạy lại |
+| `Không tự mở được file PDF` | Tự mở file `demo thời khóa biểu.pdf` trong thư mục của tool |
 | `CẢNH BÁO: ... chỉ đọc được ...` | Có dòng lịch tool chưa hiểu, PDF sẽ thiếu. Đối chiếu trên web |
 
 Nếu vẫn không đọc được bảng, gõ `q` để lưu `loi_trang.html` phục vụ việc sửa lỗi.
