@@ -7,7 +7,9 @@ Cài đặt (1 lần):   pip install playwright reportlab
 Chạy:              python tkb.py
 Tool CHỈ lọc và đọc bảng, không bấm chọn/đăng ký môn nào.
 """
+import os
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -112,7 +114,21 @@ def so_sanh_so(a, b):
     return int(a) == int(b) if a.isdigit() and b.isdigit() else a.upper() == b.upper()
 
 
-def tim_lop(page, ma, nhom, to=None, cho_toi_da=12):
+def tim_lop(page, ma, nhom, to=None):
+    """Tìm lớp; nếu không thấy (trang hay bị mất dữ liệu) thì tải lại trang và tìm thêm 1 lần."""
+    kq = tim_mot_lan(page, ma, nhom, to)
+    if not kq:
+        print("  Không thấy kết quả, đang tải lại trang rồi thử lại ...")
+        try:
+            page.reload()
+        except Exception:
+            pass
+        if cho_bang(page):
+            kq = tim_mot_lan(page, ma, nhom, to)
+    return kq
+
+
+def tim_mot_lan(page, ma, nhom, to=None, cho_toi_da=10):
     """Điền MÃ MH + NHÓM rồi trả về các dòng khớp chính xác."""
     if doc_bang(page) is None and not cho_bang(page):
         return []
@@ -403,8 +419,21 @@ def xu_ly(page, yeu_cau):
         print("✔ Không trùng lịch.")
     try:
         tao_pdf(mon_hoc, FILE_PDF)
+        mo_file(FILE_PDF)
     except PermissionError:
         print("Không ghi được PDF: hãy đóng file 'demo thời khóa biểu.pdf' đang mở rồi chạy lại.")
+
+
+def mo_file(duong_dan):
+    try:
+        if sys.platform.startswith("win"):
+            os.startfile(str(duong_dan))
+        elif sys.platform == "darwin":
+            subprocess.Popen(["open", str(duong_dan)])
+        else:
+            subprocess.Popen(["xdg-open", str(duong_dan)])
+    except Exception as e:
+        print("Không tự mở được file PDF:", e)
 
 
 def mo_trinh_duyet(p):
